@@ -215,6 +215,15 @@ Describe 'New-AsBuiltReport Unit Tests' {
         }
     }
 
+    Context 'Text Export Encoding' {
+        It 'Should export text reports with UTF-8 encoding' {
+            $ModuleBase = (Get-Module -Name 'AsBuiltReport.Core').ModuleBase
+            $ScriptPath = Join-Path -Path $ModuleBase -ChildPath 'Src\Public\New-AsBuiltReport.ps1'
+            $ScriptContent = Get-Content -Path $ScriptPath -Raw
+            $ScriptContent | Should -Match "Export-Document.*Encoding\s*=\s*'UTF8'"
+        }
+    }
+
     Context 'Function Behavior' {
         BeforeAll {
             $TestDrive = [System.IO.Path]::GetTempPath()

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.6.5] - 2026-11-15
 
+### Fixed
+- Fix accented and other non-ASCII characters being replaced with `?` in Text reports (Fix [#79](https://github.com/AsBuiltReport/AsBuiltReport.Core/issues/79))
+
 ### Changed
 - Apply the new AsBuiltReport branding to the default report style (`AsBuiltReport.Core.Style.ps1`)
   - Update title, heading, table, caption and highlight (Critical, Warning, Info, OK) colours to the AsBuiltReport brand palette
