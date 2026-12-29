@@ -619,7 +619,7 @@ function New-AsBuiltReport {
             }
         }
         try {
-            $Document = $AsBuiltReport | Export-Document -Path $OutputFolderPath -Format $Format -Options @{ TextWidth = 240 } -PassThru
+            $Document = $AsBuiltReport | Export-Document -Path $OutputFolderPath -Format $Format -Options @{ TextWidth = 240; Encoding = 'UTF8' } -PassThru
             # Ensure core translations are available
             if (-not $translate.OutputFolder) {
                 $CoreModuleBasePath = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
